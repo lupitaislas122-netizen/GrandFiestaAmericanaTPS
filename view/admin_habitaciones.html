@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel TPS - Mantener Habitaciones</title>
+
+    <link rel="stylesheet" href="css/style_index.css">
+    <link rel="stylesheet" href="css/style_adde.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        .modal_habitacion {
+            position: fixed;
+            inset: 0;
+            background: rgba(15,23,42,.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal_content {
+            background: #fff;
+            width: min(560px,100%);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,.2);
+        }
+
+        .modal_header {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:15px;
+        }
+
+        .modal_close{
+            border:none;
+            background:transparent;
+            font-size:24px;
+            cursor:pointer;
+            color:#6b7280;
+        }
+
+        .form_group{
+            margin-bottom:12px;
+        }
+
+        .form_group label{
+            display:block;
+            font-size:13px;
+            font-weight:bold;
+            color:#4a5568;
+            margin-bottom:4px;
+        }
+
+        .form_group input,
+        .form_group select{
+            width:100%;
+            padding:8px 10px;
+            border:1px solid #cbd5e0;
+            border-radius:5px;
+            font-size:14px;
+            box-sizing:border-box;
+            background:#fff;
+        }
+
+        .modal_actions{
+            display:flex;
+            gap:10px;
+            margin-top:15px;
+        }
+
+        .btn_primary{
+            background:#8c684d;
+            color:#fff;
+            border:none;
+            padding:10px 16px;
+            border-radius:5px;
+            cursor:pointer;
+            font-weight:bold;
+        }
+
+        .btn_secondary{
+            background:#e2e8f0;
+            color:#4a5568;
+            border:none;
+            padding:10px 16px;
+            border-radius:5px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="admin_wrapper">
+
+<aside class="sidebar">
+
+<div class="sidebar_header">
+<i class="fas fa-shield-alt"></i> GFA Intranet
+</div>
+
+<ul class="sidebar_menu">
+
+<li>
+<a href="admin_destinos.html">
+<i class="fas fa-map-marked-alt"></i> Mantener Destinos
+</a>
+</li>
+
+<li>
+<a href="admin_hoteles.html">
+<i class="fas fa-hotel"></i> Mantener Hoteles
+</a>
+</li>
+
+<li>
+<a href="admin_servicios.html">
+<i class="fas fa-concierge-bell"></i> Mantener Servicios
+</a>
+</li>
+
+<li>
+<a href="admin_habitaciones.html" class="active">
+<i class="fas fa-bed"></i> Mantener Habitaciones
+</a>
+</li>
+
+<li>
+<a href="admin_usuarios.html">
+<i class="fas fa-users-cog"></i> Control de Usuarios
+</a>
+</li>
+
+<li>
+<a href="admin_empleados.html">
+<i class="fas fa-user-tie"></i> Mantener Empleados
+</a>
+</li>
+
+<li>
+<a href="admin_auditoria.html">
+<i class="fas fa-clipboard-list"></i> Auditoría Interna
+</a>
+</li>
+<li><a href="consulta.html"><i class="fas fa-search"></i> Consulta</a></li>
+<li><a href="reservas.html"><i class="fas fa-calendar-alt"></i> Transacción</a></li>
+
+</ul>
+
+</aside>
+
+<main class="main_content">
+
+<header class="topbar">
+
+<div class="topbar_title">
+Sistema de Gestión TPS - Intranet GFA
+</div>
+
+<div class="user_profile">
+
+<div class="user_info">
+<strong>Operador_GFA</strong><br>
+<span class="user_role">Rol: Administrador</span>
+</div>
+
+<a href="empleados.html" class="btn_salir">
+<i class="fas fa-sign-out-alt"></i> Salir
+</a>
+
+</div>
+
+</header>
+
+<div class="content_body">
+
+<div class="action_bar">
+
+<button class="btn_nuevo"
+onclick="controladorHabitaciones.abrirModalNuevo()">
+<i class="fas fa-plus-circle"></i>
+Nueva Habitación
+</button>
+
+<div class="search_container">
+
+<input
+type="text"
+id="buscador_habitaciones"
+class="search_input"
+placeholder="Buscar habitación..."
+onkeyup="controladorHabitaciones.filtrar()">
+
+<i class="fas fa-search search_icon"></i>
+
+</div>
+
+</div>
+
+<div class="table_card">
+
+<h3>Registros de Habitaciones</h3>
+
+<div style="overflow-x:auto">
+
+<table class="gfa_table">
+
+<thead>
+
+<tr>
+<th>ID</th>
+<th>Número</th>
+<th>Tipo</th>
+<th>Precio</th>
+<th>Estado</th>
+<th>Hotel</th>
+<th>Acciones</th>
+</tr>
+
+</thead>
+
+<tbody id="tabla_habitaciones_body">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</main>
+
+</div>  
+<!-- MODAL -->
+
+<div id="modal_habitacion" class="modal_habitacion">
+
+    <div class="modal_content">
+
+        <div class="modal_header">
+
+            <h3 id="modal_titulo">Nueva Habitación</h3>
+
+            <button
+                type="button"
+                class="modal_close"
+                onclick="controladorHabitaciones.cerrarModal()">
+
+                &times;
+
+            </button>
+
+        </div>
+
+        <form id="form_habitacion">
+
+            <input type="hidden" id="habitacion_id">
+
+            <div class="form_group">
+                <label for="habitacion_numero">Número de habitación</label>
+                <input
+                    type="text"
+                    id="habitacion_numero"
+                    placeholder="Ej. 301"
+                    required>
+            </div>
+
+            <div class="form_group">
+                <label for="habitacion_tipo">Tipo</label>
+                <select id="habitacion_tipo" required>
+                    <option value="">Selecciona un tipo</option>
+                    <option>Individual</option>
+                    <option>Doble</option>
+                    <option>Suite</option>
+                    <option>Master Suite</option>
+                </select>
+            </div>
+
+            <div class="form_group">
+                <label for="habitacion_precio">Precio por noche</label>
+                <input
+                    type="number"
+                    id="habitacion_precio"
+                    placeholder="Ej. 2500"
+                    required>
+            </div>
+
+            <div class="form_group">
+                <label for="habitacion_estado">Estado</label>
+                <select id="habitacion_estado" required>
+                    <option value="">Selecciona un estado</option>
+                    <option>Disponible</option>
+                    <option>Ocupada</option>
+                    <option>Mantenimiento</option>
+                </select>
+            </div>
+
+            <div class="form_group">
+                <label for="habitacion_hotel">Hotel</label>
+                <select id="habitacion_hotel" required>
+                    <option value="">Selecciona un hotel</option>
+                </select>
+            </div>
+
+            <div class="modal_actions">
+
+                <button
+                    type="submit"
+                    class="btn_primary">
+                    Guardar
+                </button>
+
+                <button
+                    type="button"
+                    class="btn_secondary"
+                    onclick="controladorHabitaciones.cerrarModal()">
+                    Cancelar
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="../model/HabitacionModel.js"></script>
+<script src="../controller/Habitacionescontroller.js"></script>
+<script src="js/admin_guard.js"></script>
+
+</body>
+</html>

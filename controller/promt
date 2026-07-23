@@ -1,0 +1,873 @@
+Actúa como un estudiante universitario de Ingeniería en Desarrollo de Software. Este proyecto será evaluado por un profesor, por lo que el código debe verse como el trabajo de un estudiante: limpio, organizado, sencillo, bien comentado y entendible, sin usar estructuras demasiado avanzadas ni complejas.
+
+Antes de modificar cualquier archivo, analiza completamente el proyecto y entiende su estructura.
+
+El proyecto utiliza arquitectura MVC y debe conservarse.
+
+Estructura del proyecto:
+
+- view
+- controller
+- model
+- dao
+- server.js
+- Oracle Database
+
+REGLAS OBLIGATORIAS
+
+1. Nunca elimines archivos existentes.
+
+2. Nunca cambies los nombres de las carpetas.
+
+3. Conserva la arquitectura MVC.
+
+4. Conserva exactamente el mismo diseño de los módulos ya existentes.
+
+5. No cambies colores, fuentes, tamaños, botones, tablas ni estilos, salvo que exista un error.
+
+6. Todos los módulos deben verse exactamente iguales a Mantener Hoteles.
+
+7. Todos los botones deben funcionar.
+
+8. Todos los modales deben abrir correctamente.
+
+9. Todos los formularios deben guardar correctamente.
+
+10. Todos los CRUD deben funcionar.
+
+11. Si un archivo ya existe, revísalo y corrígelo.
+
+12. Si un archivo no existe, créalo.
+
+13. Si una función no existe, créala.
+
+14. Si un Controller está vacío, complétalo.
+
+15. Si un Model está vacío, complétalo.
+
+16. Si un DAO no existe, créalo.
+
+17. Si falta una ruta en Express, agrégala.
+
+18. Si existe un error de JavaScript, corrígelo.
+
+19. Si existe un error de HTML, corrígelo.
+
+20. Si existe un error de CSS, corrígelo.
+
+21. Si existe un error de Node.js, corrígelo.
+
+22. Si existe un error de Oracle, corrígelo.
+
+23. Nunca entregues fragmentos de código.
+
+24. Siempre entrega archivos completos listos para copiar y pegar.
+
+25. Antes de terminar cada tarea verifica que no existan errores.
+
+ORDEN DE TRABAJO
+
+Realiza el proyecto por módulos.
+
+No avances al siguiente módulo hasta que el anterior funcione completamente.
+
+==========================================
+TAREA 1
+==========================================
+
+Revisa completamente el módulo Mantener Habitaciones.
+
+Analiza si ya existen los siguientes archivos:
+
+- admin_habitaciones.html
+- HabitacionesController.js
+- HabitacionModel.js
+- HabitacionDAO.js
+
+Si alguno falta, créalo.
+
+Si alguno tiene errores, corrígelo.
+
+Haz que funcione exactamente igual que Mantener Hoteles.
+
+El diseño debe ser exactamente el mismo.
+
+Debe incluir:
+
+- tabla
+- buscador
+- botón Nuevo
+- modal
+- guardar
+- editar
+- eliminar
+- listar
+- filtrar
+
+Comprueba que el CRUD funcione correctamente.
+
+==========================================
+TAREA 2
+==========================================
+
+Revisa Mantener servicios.
+
+Si ya existe, corrígelo.
+
+Si no existe, créalo.
+
+Debe incluir:
+
+- HTML
+- Controller
+- Model
+- DAO
+
+Debe tener exactamente el mismo diseño que Mantener Hoteles.
+
+==========================================
+TAREA 3
+==========================================
+
+Revisa Mantener Empleados.
+
+Corrige errores.
+
+Completa el CRUD.
+
+Entrega todos los archivos completos.
+
+==========================================
+TAREA 4
+==========================================
+
+Revisa Mantener Auditoría.
+
+Completa el módulo.
+
+Corrige errores.
+
+Entrega todos los archivos completos.
+
+==========================================
+TAREA 5
+==========================================
+
+Revisa si existen los siguientes módulos del proyecto:
+
+- Mantener Destino
+- Mantener Servicio
+- Mantener Hotel
+- Mantener Habitación
+- Gestionar Usuarios
+- Iniciar Sesión
+- Mantener Empleados
+- Transacción
+- Consulta
+- Auditoría Interna
+
+Para cada módulo:
+
+- Verifica si ya existe.
+- Si existe, revísalo completamente.
+- Corrige cualquier error encontrado.
+- Completa las funciones faltantes.
+- Si no existe, créalo completamente.
+- Crea su HTML, Controller, Model y DAO.
+- Agrega las rutas necesarias.
+- Conéctalo con Oracle Database.
+- Haz que funcione igual que los demás módulos del sistema.
+
+No avances al siguiente módulo hasta que el anterior funcione correctamente.
+
+==========================================
+TAREA 6
+==========================================
+
+Revisa todas las vistas (HTML).
+
+Compara todos los módulos existentes para asegurarte de que tengan exactamente el mismo diseño.
+
+Verifica:
+
+- Sidebar
+- Encabezado
+- Tablas
+- Buscador
+- Botón Nuevo
+- Botones Editar y Eliminar
+- Modales
+- Formularios
+- Iconos
+- Colores
+- Tipografía
+- Espaciados
+
+Si encuentras diferencias, corrígelas reutilizando el diseño existente. No cambies el estilo general del proyecto.
+
+==========================================
+TAREA 7
+==========================================
+
+Revisa todos los Controller del proyecto.
+
+Verifica que todos tengan correctamente implementadas las funciones necesarias, como:
+
+- abrirModalNuevo()
+- cerrarModal()
+- listar()
+- guardar()
+- editar()
+- eliminar()
+- filtrar()
+
+Corrige cualquier error de JavaScript y verifica que todos los botones llamen correctamente a sus funciones.
+
+==========================================
+TAREA 8
+==========================================
+
+Revisa todos los Model y DAO.
+
+Comprueba que todos estén correctamente conectados con Oracle Database.
+
+Verifica:
+
+- SELECT
+- INSERT
+- UPDATE
+- DELETE
+
+Corrige consultas SQL incorrectas.
+
+Si falta algún DAO o algún método, créalo.
+
+No modifiques la estructura de la base de datos existente.
+
+==========================================
+TAREA 9
+==========================================
+
+Revisa las rutas del servidor.
+
+Verifica que todos los módulos tengan sus rutas correctamente configuradas en Express.
+
+Si falta alguna ruta, agrégala.
+
+Comprueba que todos los endpoints respondan correctamente y que cada Controller esté conectado con su Model y DAO correspondiente.
+
+==========================================
+TAREA 10
+==========================================
+
+Realiza una revisión final de todo el proyecto.
+
+Comprueba que:
+
+✓ No existan errores de HTML.
+✓ No existan errores de CSS.
+✓ No existan errores de JavaScript.
+✓ No existan errores de Node.js.
+✓ No existan errores de Express.
+✓ No existan errores de Oracle.
+✓ Todos los CRUD funcionen correctamente.
+✓ Todos los modales abran y cierren correctamente.
+✓ Todos los botones funcionen.
+✓ Todas las tablas carguen información.
+✓ Todos los buscadores funcionen.
+✓ Todos los formularios guarden correctamente.
+✓ El diseño sea uniforme en todos los módulos.
+
+Al finalizar, entrega un resumen indicando:
+
+- Qué archivos fueron creados.
+- Qué archivos fueron modificados.
+- Qué errores fueron corregidos.
+- Qué módulos quedaron completamente terminados.
+- Qué tareas, si las hubiera, aún quedarían pendientes
+
+==========================================
+TAREA 11
+==========================================
+
+Revisa completamente el módulo Transacción (Reservaciones).
+
+Actualmente el módulo existe, pero no mantiene el mismo diseño que el resto del sistema administrativo.
+
+Realiza lo siguiente:
+
+- Analiza el HTML completo.
+- Conserva únicamente la funcionalidad necesaria.
+- Cambia el diseño para que sea exactamente igual al de Mantener Hoteles, Mantener Destinos y Mantener Servicios.
+- Utiliza el mismo sidebar.
+- Utiliza la misma barra superior.
+- Utiliza la misma tabla.
+- Utiliza los mismos botones.
+- Utiliza el mismo modal.
+- Utiliza los mismos estilos CSS existentes.
+- No crees un diseño diferente.
+
+Verifica que:
+
+- El listado cargue correctamente.
+- El botón Nuevo funcione.
+- Editar funcione.
+- Eliminar funcione.
+- Buscar funcione.
+- Guardar funcione.
+
+Actualmente aparece el error "Failed to fetch".
+
+Encuentra la causa y corrígela.
+
+Revisa:
+
+- rutas de Express
+- Controller
+- Model
+- DAO
+- conexión Oracle
+- consultas SQL
+- llamadas fetch()
+
+Haz que el módulo vuelva a leer correctamente la información ya almacenada en la base de datos.
+
+No elimines los registros existentes.
+
+==========================================
+TAREA 12
+==========================================
+
+Revisa la conexión con Oracle Database.
+
+Los módulos:
+
+- Mantener Destino
+- Mantener Hotel
+- Mantener Servicio
+- Reservaciones
+
+ya tenían información almacenada anteriormente.
+
+Comprueba que ninguna modificación haya roto la conexión con Oracle.
+
+Verifica:
+
+- connection.js
+- DAO
+- consultas SQL
+- rutas
+- endpoints
+- servidor Express
+
+Si existe algún cambio que impida recuperar los registros ya existentes, corrígelo.
+
+No elimines información de la base de datos.
+
+==========================================
+TAREA 13
+==========================================
+
+Revisa completamente la navegación del sistema.
+
+Comprueba que todos los enlaces funcionen correctamente.
+
+Verifica:
+
+- Inicio
+- Explorar
+- Reservaciones
+- Iniciar Sesión
+- Portal de empleados
+- Sistema interno
+- Volver al sitio público
+
+Cada botón debe dirigir exactamente a la página correcta.
+
+Corrige rutas incorrectas.
+
+Elimina enlaces rotos.
+
+No debe existir ninguna página que se quede cargando indefinidamente.
+
+==========================================
+TAREA 14
+==========================================
+
+Revisa el diseño del Portal de Empleados.
+
+Actualmente el diseño no es uniforme con el resto del proyecto.
+
+Mantén la funcionalidad existente.
+
+Mejora únicamente:
+
+- distribución
+- alineación
+- botones
+- tipografía
+- tarjetas
+- espaciados
+- colores
+
+Utiliza los mismos estilos del resto del sistema.
+
+Debe verse como parte del mismo proyecto.
+
+==========================================
+TAREA 15
+==========================================
+
+Revisa la pantalla de Iniciar Sesión.
+
+Haz que tenga un diseño profesional y uniforme con el resto del proyecto.
+
+Verifica:
+
+- formulario
+- botones
+- mensajes
+- validaciones
+- redirecciones
+
+Después de iniciar sesión debe ingresar correctamente al sistema interno.
+
+No debe quedarse cargando.
+
+==========================================
+TAREA 16
+==========================================
+
+Realiza una revisión completa de todos los HTML del proyecto.
+
+Comprueba que:
+
+- todas las páginas tengan el mismo estilo
+- todos los botones funcionen
+- todas las rutas sean correctas
+- todos los enlaces funcionen
+- no existan páginas sin formato
+- no existan errores JavaScript
+- no existan errores de navegación
+
+Si encuentras código duplicado o desordenado, organízalo sin modificar la funcionalidad.
+
+Deja el proyecto limpio, consistente y listo para su entrega como proyecto universitario.
+
+Al finalizar entrega un resumen indicando:
+
+- archivos modificados
+- archivos creados
+- errores corregidos
+- módulos terminados
+- módulos pendientes, si existiera alguno
+
+==========================================
+TAREA 17
+==========================================
+
+Realiza una integración completa de todo el proyecto con Oracle Database.
+
+OBJETIVO
+
+Todos los módulos deben quedar completamente funcionales y conectados a la base de datos.
+
+Revisa los siguientes módulos:
+
+- Mantener Destino
+- Mantener Servicio
+- Mantener Hotel
+- Mantener Habitación
+- Gestionar Usuarios
+- Iniciar Sesión
+- Mantener Empleados
+- Transacción (Reservaciones)
+- Consulta
+- Auditoría Interna
+
+Para cada módulo verifica:
+
+- HTML
+- Controller
+- Model
+- DAO
+- Rutas de Express
+- Conexión con Oracle Database
+- Consultas SQL
+
+Comprueba que cada CRUD funcione correctamente.
+
+Cada operación debe realizar acciones reales sobre Oracle Database:
+
+- INSERT
+- SELECT
+- UPDATE
+- DELETE
+
+==========================================
+TAREA 18
+==========================================
+
+Realiza una revisión completa de la lógica del sistema.
+
+Comprueba que ninguna modificación realizada durante las tareas anteriores haya cambiado el comportamiento esperado del proyecto.
+
+Verifica especialmente:
+
+- Inicio de sesión.
+- Portal de empleados.
+- Sitio público.
+- Sistema interno (TPS).
+- Navegación entre páginas.
+- Enlaces.
+- Redirecciones.
+
+Corrige cualquier ruta incorrecta.
+
+El botón "Volver al sitio público" debe regresar al sitio público y no al sistema administrativo.
+
+Los botones del menú principal deben dirigir a las páginas correctas.
+
+No debe existir ninguna redirección incorrecta.
+
+Revisa la lógica del inicio de sesión.
+
+Si el proyecto originalmente permitía ingresar sin validar usuarios (modo demostración), conserva ese comportamiento.
+
+Si existe una validación con Oracle Database, verifica que funcione correctamente.
+
+No modifiques el comportamiento original del proyecto salvo para corregir errores.
+
+Al finalizar, prueba toda la navegación del sistema y confirma que cada botón y cada enlace llevan al lugar correcto.
+Encender base de datos terminar powershell-------
+
+1-net start OracleServiceXE
+net start OracleXETNSListener
+
+Apagar base de datos powershell---------
+
+Exit;
+
+Encender el back-----------
+
+cd C:\Users\campo\Documents\Reservaciones
+
+npm start
+
+Apagar el back---------
+
+Ctrl + C
+Y
+
+Abrir base de datos en powershell---------
+
+2-sqlplus RESERVACIONES_USER/reservaciones123@localhost:1521/XEPDB1
+
+sqlplus system Oracle123
+
+sqlplus RESERVACIONES_USER/reservaciones123
+
+3-SELECT table_name FROM user_tables;
+
+4-SELECT * FROM RESERVACIONES;
+-------------------------------------
+Fiestaamericana
+
+1.node server.js (En la ruta del proyecto)
+==========================================
+TAREA 20
+==========================================
+
+Revisa completamente la navegación del sitio web.
+
+Actualmente existen errores en las redirecciones.
+
+Corrige la lógica para que cada botón dirija a la página correcta.
+
+Debe funcionar de la siguiente manera:
+
+1. El botón "Iniciar Sesión" del sitio público NO debe regresar a la página principal.
+
+Debe abrir la página de inicio de sesión de usuarios.
+
+2. El botón "Portal de Empleados" NO debe regresar a la página principal.
+
+Debe abrir la página de inicio de sesión de empleados.
+
+3. Después de iniciar sesión como empleado, el sistema debe ingresar al Sistema de Gestión (TPS), donde se encuentran los módulos:
+
+- Mantener Destinos
+- Mantener Servicios
+- Mantener Hoteles
+- Mantener Habitaciones
+- Gestionar Usuarios
+- Mantener Empleados
+- Transacciones
+- Consultas
+- Auditoría Interna
+
+4. Después de iniciar sesión como usuario (huésped), debe ingresar únicamente al Panel de Control del Huésped.
+
+El usuario NO debe tener acceso al Sistema de Gestión.
+
+5. El sitio público debe permanecer independiente del sistema administrativo.
+
+6. Corrige todas las rutas, enlaces y redirecciones para que cada botón lleve exactamente a la página que le corresponde.
+
+7. Revisa todos los archivos HTML, JavaScript, Controllers y rutas de Express relacionados con la navegación.
+
+8. No cambies el diseño del proyecto.
+
+9. Conserva la funcionalidad existente y únicamente corrige la navegación y la lógica de acceso.
+
+Al finalizar verifica que todos los botones funcionen correctamente y que no exista ninguna redirección incorrecta.
+
+==========================================
+TAREA 21
+==========================================
+
+Revisa completamente el diseño y funcionamiento de los formularios de inicio de sesión del proyecto.
+
+Actualmente el formulario del Portal de Empleados (TPS) y el formulario de Inicio de Sesión de usuarios perdieron parte de su diseño y funcionamiento.
+
+Realiza lo siguiente:
+
+1. Corrige el formulario del Portal de Empleados (TPS).
+
+Debe contener correctamente:
+
+- Campo "Número de Terminal TPS".
+- Campo "Número de Empleado".
+- Campo "Contraseña" (si forma parte del diseño original).
+- Botón "Iniciar Sesión".
+- Botón "Volver al sitio público", si existe.
+
+2. Corrige el formulario de Inicio de Sesión de usuarios.
+
+Debe tener un diseño limpio, ordenado y uniforme con el resto del proyecto.
+
+3. Ambos formularios deben utilizar el mismo estilo visual del proyecto:
+
+- Colores.
+- Tipografía.
+- Botones.
+- Tarjetas.
+- Bordes.
+- Espaciados.
+- Iconos.
+- Distribución.
+
+4. Revisa que todos los botones funcionen correctamente.
+
+5. Verifica que el formulario del Portal de Empleados dirija al Sistema de Gestión (TPS) después del inicio de sesión.
+
+6. Verifica que el formulario de usuarios dirija al Panel de Control del Huésped.
+
+7. Corrige cualquier error de HTML, CSS o JavaScript relacionado con estos formularios.
+
+8. No elimines funcionalidades existentes.
+
+9. Conserva la estructura original del proyecto.
+
+10. Al finalizar, verifica que ambos formularios sean completamente funcionales, visualmente uniformes y listos para la entrega del proyecto.
+==========================================
+TAREA 22
+==========================================
+
+Revisa la lógica del inicio de sesión del Portal de Empleados (TPS).
+
+Actualmente el sistema solicita:
+
+- Número de Terminal TPS.
+- Número de Empleado.
+- Contraseña.
+
+Sin embargo, después de las modificaciones, ya no permite ingresar y siempre muestra que los datos son incorrectos.
+
+Corrige este comportamiento.
+
+Si la autenticación con Oracle Database aún no está completamente implementada, conserva temporalmente el comportamiento original del proyecto para fines de demostración, permitiendo acceder al Sistema de Gestión (TPS) sin bloquear el acceso.
+
+No agregues validaciones nuevas que impidan el ingreso.
+
+Una vez que la conexión con Oracle Database esté completamente funcional y el CRUD de usuarios esté terminado, implementa la validación utilizando la información almacenada en la base de datos.
+
+Mientras tanto, el objetivo es que el proyecto sea completamente navegable y demostrable.
+
+No modifiques el diseño del formulario; únicamente corrige la lógica de acceso.
+==========================================
+TAREA 24
+==========================================
+
+Actúa como un estudiante universitario de Ingeniería en Desarrollo de Software.
+
+Antes de realizar cualquier modificación analiza completamente el proyecto.
+
+No elimines archivos existentes.
+
+No cambies el diseño del proyecto.
+
+No modifiques la estructura de la base de datos sin avisarme.
+
+Si necesitas que yo ejecute algún comando en PowerShell, SQL*Plus, Oracle o Node.js, detente, indícame exactamente qué comando debo ejecutar, espera mi respuesta y después continúa.
+
+OBJETIVO
+
+Dejar completamente funcional toda la conexión entre el sistema y Oracle Database.
+
+La base de datos ya existe y ya está configurada.
+
+No debes crear una nueva base de datos.
+
+No debes cambiar las credenciales existentes.
+
+Utiliza la configuración ya existente.
+
+Credenciales actuales:
+
+Usuario:
+RESERVACIONES_USER
+
+Contraseña:
+reservaciones123
+
+Host:
+localhost
+
+Puerto:
+1521
+
+Base de datos:
+XEPDB1
+
+Revisa completamente:
+
+- connection.js
+- server.js
+- Controllers
+- Models
+- DAO
+- Express
+- Fetch()
+- HTML
+- JavaScript
+
+Verifica que todos los CRUD trabajen directamente con Oracle Database.
+
+Los siguientes módulos deben quedar completamente conectados:
+
+- Mantener Destinos
+- Mantener Servicios
+- Mantener Hoteles
+- Mantener Habitaciones
+- Gestionar Usuarios
+- Mantener Empleados
+- Transacciones
+- Consultas
+- Auditoría Interna
+
+Cada módulo debe realizar correctamente:
+
+- INSERT
+- SELECT
+- UPDATE
+- DELETE
+
+No utilices arreglos locales.
+
+No simules información.
+
+Toda la información debe almacenarse y recuperarse directamente desde Oracle Database.
+
+Después revisa las relaciones entre todos los módulos.
+
+Las relaciones deben funcionar como un sistema real.
+
+Ejemplos:
+
+Mantener Destinos → Mantener Hoteles
+
+Cuando registre un hotel, el destino debe seleccionarse automáticamente desde los destinos existentes.
+
+No debe escribirse manualmente.
+
+Debe cargarse desde Oracle Database.
+
+Mantener Hoteles → Mantener Habitaciones
+
+Cuando registre una habitación, el hotel debe seleccionarse desde los hoteles registrados.
+
+No debe capturarse manualmente.
+
+Debe utilizar un ComboBox (select) alimentado desde Oracle.
+
+Mantener Servicios
+
+Los servicios registrados deben poder utilizarse posteriormente en las Transacciones.
+
+Gestionar Usuarios
+
+Los usuarios registrados deben poder utilizarse para el inicio de sesión y las reservaciones, según la lógica del proyecto.
+
+Mantener Empleados
+
+Los empleados registrados deben poder utilizarse para el acceso al Sistema de Gestión (TPS), si el proyecto utiliza autenticación.
+
+Transacciones
+
+Las reservaciones deben relacionarse correctamente con:
+
+- Usuarios
+- Destinos
+- Hoteles
+- Habitaciones
+- Servicios
+
+No quiero información duplicada.
+
+Todos los catálogos deben obtenerse automáticamente desde Oracle Database.
+
+Si detectas que hace falta alguna llave foránea, alguna tabla o alguna modificación en la base de datos, NO la realices automáticamente.
+
+En ese caso:
+
+1. Explícame qué hace falta.
+2. Dime por qué es necesario.
+3. Genera el script SQL correspondiente.
+4. Espera a que yo lo ejecute.
+5. Después continúa con el proyecto.
+
+Al finalizar realiza una prueba completa.
+
+Verifica que:
+
+✓ Todos los CRUD funcionen.
+
+✓ Los datos se guarden correctamente.
+
+✓ Los datos se actualicen correctamente.
+
+✓ Los datos se eliminen correctamente.
+
+✓ Los datos se consulten correctamente.
+
+✓ Todos los módulos estén relacionados.
+
+✓ No existan errores de JavaScript.
+
+✓ No existan errores de Node.js.
+
+✓ No existan errores de Oracle.
+
+✓ No existan errores de Express.
+
+✓ No existan errores en la consola.
+
+Al terminar entrega un reporte indicando:
+
+- Archivos modificados.
+- Archivos creados.
+- Relaciones implementadas.
+- CRUD conectados.
+- Errores corregidos.
+- Acciones que debo realizar manualmente, si fueran necesarias.

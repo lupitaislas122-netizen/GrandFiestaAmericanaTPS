@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso TPS - Sistema Interno Grand Fiesta Americana</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style_index.css">
+    <link rel="stylesheet" href="css/style_sesion.css">
+    
+    <script src="https://kit.fontawesome.com/c96114760c.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <header class="seace_header">
+        <div class="header_container">
+            <img src="img/logobien.jpeg" alt="Grand Fiesta Americana" class="logo" loading="eager">
+            <nav class="desktop_nav">
+                <a href="index.html"><i class="fas fa-arrow-left"></i> Volver al Sitio Público</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="login_wrapper tps_background">
+        <div class="login_card tps_card">
+            <div class="login_header">
+                <div class="tps_badge"><i class="fas fa-shield-alt"></i> SISTEMA INTERNO</div>
+                <h2>Terminal TPS</h2>
+                <p>Área restringida. Ingrese sus credenciales de colaborador para acceder al Sistema de Procesamiento de Transacciones.</p>
+            </div>
+
+            <form id="form_login" class="login_form">
+                <div class="form_group">
+                    <label for="txt_usuario"><i class="fas fa-terminal"></i> Número de Terminal TPS</label>
+                    <input type="text" id="txt_usuario" placeholder="Ingresa el terminal TPS" required>
+                </div>
+                <div class="form_group">
+                    <label for="txt_usuario_empleado"><i class="fas fa-id-badge"></i> Número de Empleado</label>
+                    <input type="text" id="txt_usuario_empleado" placeholder="Ingresa tu número de empleado" required>
+                </div>
+                <div class="form_group">
+                    <label for="txt_clave"><i class="fas fa-lock"></i> Contraseña</label>
+                    <input type="password" id="txt_clave" placeholder="Ingresa tu contraseña" required>
+                </div>
+                <button type="submit" class="btn_login_submit">
+                    Iniciar Sesión
+                </button>
+                <div id="mensaje_login" class="login_message" aria-live="polite"></div>
+            </form>
+
+            <div class="login_footer">
+                <p class="tps_warning">
+                    <i class="fas fa-exclamation-triangle"></i> Toda actividad dentro de esta plataforma es monitoreada y auditada por el departamento de TI corporativo.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="seace_footer">
+        <div class="footer_content">
+            <p class="brand_footer">Grand Fiesta Americana Hoteles & Resorts</p>
+            <p class="copyright">&#169; 2026 Grand Fiesta Americana. Operaciones Internas Reservadas.</p>
+        </div>
+    </footer>
+    <script src="../controller/LoginController.js"></script>
+</body>
+</html>

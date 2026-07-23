@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - Grand Fiesta Americana</title>
+    <!-- Fuentes tipográficas y FontAwesome para los íconos del menú -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Enlazamos las variables base y el estilo exclusivo del dashboard -->
+    <link rel="stylesheet" href="css/style_index.css">
+    <link rel="stylesheet" href="css/style_perfil.css">
+    
+    <script src="https://kit.fontawesome.com/c96114760c.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="dashboard_container">
+        
+        <!-- 1. MENÚ LATERAL (SIDEBAR) inspirado en la imagen 1000053822.jpg -->
+        <aside class="sidebar">
+            <div class="sidebar_brand">
+                <i class="fas fa-hotel"></i> <span>GrandFiestaClub</span>
+            </div>
+            <nav class="sidebar_menu">
+                <a href="#" class="active"><i class="fas fa-th-large"></i> <span>Principal</span></a>
+                <a href="#"><i class="fas fa-calendar-check"></i> <span>Mis Reservaciones</span></a>
+                <a href="#"><i class="fas fa-gem"></i> <span>Beneficios Socio</span></a>
+                <a href="#"><i class="fas fa-wallet"></i> <span>Métodos de Pago</span></a>
+                <a href="#"><i class="fas fa-history"></i> <span>Historial de Viajes</span></a>
+                <a href="#"><i class="fas fa-sliders-h"></i> <span>Configuración</span></a>
+            </nav>
+        </aside>
+
+        <!-- AREA DE CONTENIDO PRINCIPAL -->
+        <main class="main_content">
+            
+            <!-- 2. BARRA SUPERIOR (TOPBAR) -->
+            <header class="topbar">
+                <div class="topbar_left">
+                    <h2>Panel de Control Huésped</h2>
+                </div>
+                
+                <!-- Datos de Perfil en la esquina derecha -->
+                <div class="topbar_profile">
+                    <div class="profile_info">
+                        <span class="profile_name" id="profile_name">Cargando...</span>
+                        <span class="profile_rank" id="profile_rank">Usuario</span>
+                    </div>
+                    <!-- Foto de perfil circular -->
+                    <img src="img/perfilusuario.avif" alt="Foto de perfil" class="profile_avatar">
+                    
+                    <!-- Botón Cerrar Sesión -->
+                    <a href="index.html" class="btn_logout" title="Cerrar Sesión" onclick="cerrarSesionLimpiar()">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </header>
+
+            <!-- 3. PANEL CENTRAL DE DATOS (Módulos / Estadísticas) -->
+            <section class="dashboard_body">
+                <div class="welcome_card">
+                    <h3 id="welcome_title">Bienvenido a tu espacio exclusivo</h3>
+                    <p id="mensaje_bienvenida">Aquí puede administrar el estado de sus estancias hospedadas, check-ins y acumulación de puntos de lealtad.</p>
+                    <p id="reserva_pendiente" style="margin-top: 10px; color: var(--cafe-profundo); font-weight: 600;"></p>
+                </div>
+                <div class="internal_search_card">
+                    <h3><i class="fas fa-plane-departure"></i> Continuar con tu Cotización Rápida</h3>
+                    <div class="internal_form_inline">
+                        <div class="internal_input_group">
+                            <label>Destino Seleccionado</label>
+                            <input type="text" id="input_interno_destino" readonly>
+                        </div>
+                        <button class="btn_login_submit btn_tps" style="margin-top: 0; padding: 10px 20px;">Ver Tarifas Miembros</button>
+                    </div>
+                </div>
+
+                <!-- Tabla simulando el estilo de lista que tienes en tu software de veterinaria -->
+                <div class="data_table_card">
+                    <div class="card_table_header">
+                        <h3>Próximas Reservaciones Activas</h3>
+                    </div>
+                    <div class="table_responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Código Reserva</th>
+                                    <th>Hotel / Destino</th>
+                                    <th>Llegada</th>
+                                    <th>Salida</th>
+                                    <th>Huéspedes</th>
+                                    <th>Estatus</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>#GFA-7834</strong></td>
+                                    <td>Cancún Ocean Resort</td>
+                                    <td>20 Jun 2026</td>
+                                    <td>27 Jun 2026</td>
+                                    <td>2 Adultos</td>
+                                    <td><span class="badge status_confirmado">Confirmada</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>#GFA-9211</strong></td>
+                                    <td>Los Cabos All Inclusive</td>
+                                    <td>12 Nov 2026</td>
+                                    <td>18 Nov 2026</td>
+                                    <td>4 Adultos</td>
+                                    <td><span class="badge status_pendiente">Por Validar</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script>
+    function cerrarSesionLimpiar() {
+        localStorage.removeItem('destino_guardado');
+        localStorage.removeItem('gfa_usuario_logueado');
+        localStorage.removeItem('gfa_user_logged_in');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const usuarioRaw = localStorage.getItem('gfa_usuario_logueado');
+        const usuario = usuarioRaw ? JSON.parse(usuarioRaw) : null;
+
+        if (usuario) {
+            document.getElementById('profile_name').textContent = usuario.nombre || 'Usuario';
+            document.getElementById('profile_rank').textContent = usuario.rol || 'Usuario';
+            document.getElementById('welcome_title').textContent = `Bienvenido a tu espacio exclusivo, ${usuario.nombre || 'usuario'}!`;
+            document.getElementById('mensaje_bienvenida').textContent = `Aquí puedes revisar tus datos de acceso, rol y estado de cuenta para ${usuario.correo || 'tu usuario'}.`;
+        } else {
+            document.getElementById('profile_name').textContent = 'Usuario';
+            document.getElementById('profile_rank').textContent = 'Sin sesión';
+            document.getElementById('welcome_title').textContent = 'Bienvenido a tu espacio exclusivo';
+            document.getElementById('mensaje_bienvenida').textContent = 'No hay sesión activa. Inicia sesión para ver tus datos.';
+        }
+
+        var destino = localStorage.getItem('destino_guardado');
+        if (destino) {
+            document.getElementById('mensaje_bienvenida').innerHTML += ' <br>Tu próxima estancia programada en <strong>' + destino + '</strong> está lista para gestionar.';
+            document.getElementById('reserva_pendiente').innerHTML = '<i class="fas fa-hotel"></i> Tienes una cotización en progreso para: <strong>' + destino + '</strong>. ¡Completa tu pago hoy!';
+            document.getElementById('input_interno_destino').value = destino;
+        }
+    });
+</script>
+</body>
+</html>

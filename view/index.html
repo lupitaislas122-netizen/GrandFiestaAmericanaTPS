@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Fiesta Americana - Plataforma de Reservaciones</title>
+    <meta name="MeliandDenis" content="pinky">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style_index.css">
+    <script src="https://kit.fontawesome.com/c96114760c.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <header class="seace_header">
+        <div class="header_container">
+            <img src="img/logobien.jpeg" alt="Grand Fiesta Americana" class="logo">
+            <nav class="desktop_nav">
+                <a href="index.html" class="active"><i class="fas fa-home"></i> Inicio</a>
+                <a href="explorar.html"><i class="fas fa-suitcase"></i> Destinos</a>
+                <a href="explorar.html"><i class="fas fa-search"></i> Explorar</a>
+                <a href="servicios.html"><i class="fas fa-concierge-bell"></i> Servicios</a>
+                <a href="iniciarsesion.html"><i class="fas fa-user"></i> Iniciar Sesión</a>
+            </nav>
+        </div>
+    </header>
+
+
+    <div class="seace_banner">
+        <div class="banner_overlay">
+            <h1>Cada viaje es una historia por vivir</h1>
+            <p>Descubre la sofisticación y calidez de la hospitalidad mexicana.</p>
+            
+            <div class="search_box_container">
+                <div class="input_field">
+                    <label><i class="fas fa-map-marker-alt"></i> Destino u hotel</label>
+                    <input type="text" id="txt_destino" placeholder="¿A dónde viajas?">
+                </div>
+                <div class="input_field">
+                    <label><i class="fas fa-calendar-day"></i> Registro llegada - salida</label>
+                    <input type="text" placeholder="Selecciona fechas">
+                </div>
+                <div class="input_field">
+                    <label><i class="fas fa-users"></i> Huéspedes</label>
+                    <input type="text" placeholder="¿Cuántos huéspedes?">
+                </div>
+                <button class="btn_primary" id="btn_reservar">Reservar ahora</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="seace_sub">
+        <h2>Destinos Exclusivos</h2>
+        <p class="section_desc">Explora hoteles y destinos únicos con nuestro sello distinguido.</p>
+    </header>
+
+    <div class="seace_container">
+        <div class="seace_gallery">
+            <a href="detalle_hotel1.html">
+                <img src="img/cancun.jpeg" alt="Grand Fiesta Americana Cancún">
+            </a>
+            <div class="seace_desc">
+                <h3>Cancún Ocean Resort</h3> 
+                <p class="hotel_location"><i class="fas fa-map-marker-alt"></i> Quintana Roo, México</p>
+                <div class="card_footer">
+                    <span class="precio">Desde $3,500 MXN</span>
+                    <a href="detalle_hotel1.html" class="btn_secondary">Ver detalles</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="seace_gallery">
+            <a href="detalle_hotel2.html">
+                <img src="img/los cabos.jpeg" alt="Grand Fiesta Americana Los Cabos">
+            </a>
+            <div class="seace_desc">
+                <h3>Los Cabos All Inclusive</h3> 
+                <p class="hotel_location"><i class="fas fa-map-marker-alt"></i> Baja California Sur</p>
+                <div class="card_footer">
+                    <span class="precio">Desde $4,200 MXN</span>
+                    <a href="detalle_hotel2.html" class="btn_secondary">Ver detalles</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="seace_gallery">
+            <a href="detalle_hotel3.html">
+                <img src="img/chapultepec.jpeg" alt="Grand Fiesta Americana CDMX">
+            </a>
+            <div class="seace_desc">
+                <h3>Chapultepec Heritage</h3> 
+                <p class="hotel_location"><i class="fas fa-map-marker-alt"></i> Ciudad de México</p>
+                <div class="card_footer">
+                    <span class="precio">Desde $2,900 MXN</span>
+                    <a href="detalle_hotel3.html" class="btn_secondary">Ver detalles</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="seace_gallery">
+            <a href="detalle_hotel4.html">
+                <img src="img/oaxaca.jpeg" alt="Grand Fiesta Americana Oaxaca">
+            </a>
+            <div class="seace_desc">
+                <h3>Oaxaca Centro Histórico</h3> 
+                <p class="hotel_location"><i class="fas fa-map-marker-alt"></i> Oaxaca, México</p>
+                <div class="card_footer">
+                    <span class="precio">Desde $3,100 MXN</span>
+                    <a href="detalle_hotel4.html" class="btn_secondary">Ver detalles</a>
+                </div>
+            </div>
+        </div>
+    </div> <div class="mobile_nav_bar">
+        <a href="index.html" class="nav_item active">
+            <i class="fas fa-home"></i>
+            <span>Inicio</span>
+        </a>
+        <a href="explorar.html" class="nav_item">
+            <i class="fas fa-search"></i>
+            <span>Explorar</span>
+        </a>
+        <a href="reservas.html" class="nav_item">
+            <i class="fas fa-calendar-check"></i>
+            <span>Reservaciones</span>
+        </a>
+        <a href="iniciarsesion.html" class="nav_item">
+            <i class="fas fa-user"></i>
+            <span>Iniciar Sesión</span>
+        </a>
+    </div>
+
+    <footer class="seace_footer">
+        <div class="footer_content">
+            <p class="brand_footer">Grand Fiesta Americana Hoteles & Resorts</p>
+            <p class="footer_address">
+               Campos Elíseos 204, Polanco, Polanco V Secc, Miguel Hidalgo, 11560 Ciudad de México, CDMX<br>
+               Contacto y Soporte: 5512345678
+            </p>
+            <div class="social_icons">
+               <a href="#"><i class="fa-brands fa-facebook"></i> @GrandFiestaAmericana</a>
+               <a href="#"><i class="fa-brands fa-instagram"></i> @GrandFiestaA</a>
+               <a href="#"><i class="fa-brands fa-whatsapp"></i> Asistencia en Viaje</a>
+            </div>
+
+            <div class="footer_internal_links">
+                <hr class="footer_divider">
+                <a href="empleados.html" class="tps_link">
+                    <i class="fas fa-laptop-code"></i> Portal de Empleados
+                </a>
+            </div>
+
+            <p class="copyright">&#169; 2026 Grand Fiesta Americana. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

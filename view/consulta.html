@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de hoteles y destinos</title>
+    <link rel="stylesheet" href="css/style_index.css">
+    <link rel="stylesheet" href="css/style_adde.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin_wrapper">
+        <aside class="sidebar">
+            <div class="sidebar_header"><i class="fas fa-shield-alt"></i> GFA Intranet</div>
+            <ul class="sidebar_menu">
+                <li><a href="admin_destinos.html"><i class="fas fa-map-marked-alt"></i> Mantener Destinos</a></li>
+                <li><a href="admin_hoteles.html"><i class="fas fa-hotel"></i> Mantener Hoteles</a></li>
+                <li><a href="admin_servicios.html"><i class="fas fa-concierge-bell"></i> Mantener Servicios</a></li>
+                <li><a href="admin_habitaciones.html"><i class="fas fa-bed"></i> Mantener Habitaciones</a></li>
+                <li><a href="admin_usuarios.html"><i class="fas fa-users-cog"></i> Control de Usuarios</a></li>
+                <li><a href="admin_empleados.html"><i class="fas fa-user-tie"></i> Mantener Empleados</a></li>
+                <li><a href="admin_auditoria.html"><i class="fas fa-clipboard-list"></i> Auditoría Interna</a></li>
+                <li><a href="consulta.html" class="active"><i class="fas fa-search"></i> Consulta</a></li>
+                <li><a href="reservas.html"><i class="fas fa-calendar-alt"></i> Transacción</a></li>
+            </ul>
+        </aside>
+        <main class="main_content">
+            <header class="topbar"><div class="topbar_title">Sistema de Gestión TPS - Intranet GFA</div><div class="user_profile"><div class="user_info"><strong>Operador_GFA</strong><br><span class="user_role">Rol: Administrador</span></div><a href="empleados.html" class="btn_salir"><i class="fas fa-sign-out-alt"></i> Salir</a></div></header>
+            <div class="content_body">
+                <div class="action_bar"><div class="search_container"><input type="text" id="buscador_consulta" onkeyup="controladorConsulta.filtrar()" class="search_input" placeholder="Buscar hoteles y destinos..."><i class="fas fa-search search_icon"></i></div></div>
+                <div class="table_card"><h3>Consulta de hoteles y destinos</h3><div style="overflow-x:auto;"><table class="gfa_table"><thead><tr><th>ID</th><th>Tipo</th><th>Nombre</th><th>Ubicación</th><th>Detalle</th></tr></thead><tbody id="tabla_consulta_body"></tbody></table></div></div>
+            </div>
+        </main>
+    </div>
+    <script src="../model/ConsultaModel.js"></script>
+    <script src="../controller/ConsultaController.js"></script>
+    <script src="js/admin_guard.js"></script>
+</body>
+</html>

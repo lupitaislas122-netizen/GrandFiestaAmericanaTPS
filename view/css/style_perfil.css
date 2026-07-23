@@ -1,0 +1,274 @@
+.dashboard_container {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--marfil);
+    font-family: var(--font-body);
+}
+
+.sidebar {
+    width: 260px;
+    background-color: var(--cafe-profundo); /* Fondo oscuro igual al software */
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+.sidebar_brand {
+    padding: 24px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid rgba(250, 244, 237, 0.1);
+    color: var(--rosa-claro);
+}
+
+.sidebar_menu {
+    display: flex;
+    flex-direction: column;
+    padding: 15px 0;
+}
+
+.sidebar_menu a {
+    padding: 14px 24px;
+    color: var(--arena);
+    text-decoration: none;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s ease;
+}
+
+.sidebar_menu a i {
+    font-size: 16px;
+    width: 20px;
+}
+
+.sidebar_menu a:hover, 
+.sidebar_menu a.active {
+    background-color: rgba(200, 109, 126, 0.15); /* Efecto hover elegante */
+    color: #FFFFFF;
+    border-left: 4px solid var(--rosa-fiesta);
+    padding-left: 20px; /* Desplazamiento sutil */
+}
+
+.main_content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+.topbar {
+    background-color: #FFFFFF;
+    height: 70px;
+    padding: 0 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--arena);
+}
+
+.topbar_left h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--cafe-profundo);
+}
+
+.topbar_profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.profile_info {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+}
+
+.profile_name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cafe-profundo);
+}
+
+.profile_rank {
+    font-size: 11px;
+    color: var(--dorado-suave);
+    font-weight: 500;
+}
+
+.profile_avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%; /* Hace la foto completamente circular */
+    object-fit: cover;
+    border: 2px solid var(--rosa-empolvado);
+    background-color: var(--marfil);
+}
+
+/* Botón Cerrar Sesión */
+.btn_logout {
+    color: var(--gris-calido);
+    font-size: 18px;
+    padding: 8px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn_logout:hover {
+    color: var(--rosa-fiesta);
+    background-color: var(--marfil);
+}
+
+.dashboard_body {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.welcome_card {
+    background-color: var(--beige-suave);
+    padding: 25px;
+    border-radius: 12px;
+    border-left: 5px solid var(--dorado-suave);
+}
+
+.welcome_card h3 {
+    color: var(--cafe-profundo);
+    margin-bottom: 5px;
+}
+
+.welcome_card p {
+    font-size: 14px;
+    color: var(--gris-calido);
+}
+
+/* DISEÑO DE TABLA (Simulado de la imagen) */
+.data_table_card {
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    border: 1px solid var(--arena);
+    box-shadow: 0 4px 12px rgba(141,122,102,0.05);
+    overflow: hidden;
+}
+
+.card_table_header {
+    padding: 20px 25px;
+    border-bottom: 1px solid var(--arena);
+    background-color: #FAF4ED;
+}
+
+.card_table_header h3 {
+    font-size: 16px;
+    color: var(--cafe-profundo);
+}
+
+.table_responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background-color: #FFFFFF;
+    color: var(--gris-calido);
+    font-weight: 600;
+    padding: 15px 25px;
+    border-bottom: 2px solid var(--arena);
+}
+
+td {
+    padding: 15px 25px;
+    border-bottom: 1px solid var(--marfil);
+    color: var(--cafe-profundo);
+}
+
+tr:hover td {
+    background-color: #FAF4ED; /* Resaltado al pasar el cursor por la fila */
+}
+
+/* Badges / Estados */
+.badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-block;
+}
+
+.status_confirmado {
+    background-color: #D4EDDA;
+    color: #155724;
+}
+
+.status_pendiente {
+    background-color: #FFF3CD;
+    color: #856404;
+}
+
+/* Adaptación para pantallas de Celulares */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 70px; /* Se colapsa dejando solo los iconos visibles */
+    }
+    .sidebar_brand span, .sidebar_menu span {
+        display: none;
+    }
+    .profile_info {
+        display: none; /* Oculta textos de perfil en móviles */
+    }
+}
+
+.internal_search_card {
+    background-color: #FFFFFF;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--arena);
+}
+.internal_search_card h3 {
+    font-size: 15px;
+    color: var(--cafe-profundo);
+    margin-bottom: 15px;
+}
+.internal_form_inline {
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+}
+.internal_input_group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+}
+.internal_input_group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gris-calido);
+}
+.internal_input_group input {
+    padding: 10px;
+    border: 1px solid var(--arena);
+    border-radius: 6px;
+    background-color: #FAF4ED;
+    color: var(--cafe-profundo);
+    font-weight: 600;
+    outline: none;
+}

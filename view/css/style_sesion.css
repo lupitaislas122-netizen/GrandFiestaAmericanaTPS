@@ -1,0 +1,260 @@
+.login_wrapper {
+    min-height: calc(100vh - 400px); /* Ajusta el tamaño para que no baile el footer */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    background-image: linear-gradient(135deg, rgba(242, 230, 214, 0.4) 0%, rgba(250, 244, 237, 0.8) 100%);
+}
+
+.login_card {
+    background-color: #FFFFFF;
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+    border-radius: 16px; /* Bordes redondeados de la guía de estilo */
+    box-shadow: 0 10px 30px rgba(141, 122, 102, 0.12); /* Sombra suave elegante */
+    border: 1px solid var(--arena);
+}
+
+.login_header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login_header h2 {
+    font-family: var(--font-titles);
+    font-size: 28px;
+    color: var(--cafe-profundo);
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.login_header p {
+    font-size: 14px;
+    color: var(--gris-calido);
+    line-height: 1.5;
+}
+
+/* Campos de entrada */
+.login_form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form_group {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.form_group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cafe-profundo);
+    margin-bottom: 8px;
+}
+
+.form_group label i {
+    color: var(--rosa-fiesta);
+    margin-right: 5px;
+}
+
+.form_group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--arena);
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--cafe-profundo);
+    background-color: var(--marfil);
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.form_group input:focus {
+    border-color: var(--rosa-fiesta);
+    background-color: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(200, 109, 126, 0.1);
+}
+
+/* Acciones extras (Recordarme / Recuperar contraseña) */
+.form_actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+}
+
+.remember_me {
+    color: var(--gris-calido);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.remember_me input {
+    accent-color: var(--rosa-fiesta); /* Pinta el check del color del hotel */
+}
+
+.forgot_password {
+    color: var(--rosa-fiesta);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.forgot_password:hover {
+    color: var(--cafe-profundo);
+    text-decoration: underline;
+}
+
+/* Botón de envío */
+.btn_login_submit {
+    background-color: var(--rosa-fiesta);
+    color: #FFFFFF;
+    border: none;
+    padding: 14px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 12px rgba(200, 109, 126, 0.2);
+    margin-top: 10px;
+}
+
+.btn_login_submit:hover {
+    background-color: #b35b6c;
+}
+
+.btn_login_submit:active {
+    transform: scale(0.98);
+}
+
+.login_message {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login_message.success {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.login_message.error {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* Footer de la tarjeta */
+.login_footer {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 13px;
+    color: var(--gris-calido);
+    border-top: 1px solid var(--arena);
+    padding-top: 20px;
+}
+
+.tps_badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background-color: var(--marfil);
+    color: var(--cafe-profundo);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.tps_warning {
+    color: var(--gris-calido);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.tps_background {
+    background-image: linear-gradient(135deg, rgba(242, 230, 214, 0.4) 0%, rgba(250, 244, 237, 0.8) 100%);
+}
+
+.tps_card {
+    border: 1px solid var(--arena);
+}
+
+.login_footer a {
+    color: var(--rosa-fiesta);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login_footer a:hover {
+    text-decoration: underline;
+}
+
+/* Ajustes Responsivos */
+@media (max-width: 480px) {
+    .login_card {
+        padding: 25px 20px;
+        box-shadow: none;
+        border: none;
+        background-color: transparent;
+    }
+    .login_wrapper {
+        background-color: #FFFFFF;
+        padding: 20px 10px;
+    }
+}
+
+.destino_recordatorio {
+    margin-top: 15px;
+    background-color: var(--marfil);
+    border: 1px dashed var(--dorado-suave);
+    color: var(--cafe-profundo);
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.destino_recordatorio i {
+    color: var(--rosa-fiesta);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.lnk_cambiar_destino {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--rosa-fiesta);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.lnk_cambiar_destino:hover {
+    color: var(--cafe-profundo);
+    text-decoration: underline;
+}

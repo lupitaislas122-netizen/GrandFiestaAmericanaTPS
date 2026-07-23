@@ -1,0 +1,254 @@
+/* ==========================================================================
+   ESTILOS DE LA INTRANET DE ADMINISTRACIÓN (GFA Intranet)
+   ========================================================================== */
+
+/* Reseteo general y tipografía */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f8;
+    color: #333;
+}
+
+/* Estructura Principal */
+.admin_wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   1. BARRA LATERAL (SIDEBAR CAFÉ)
+   ========================================================================== */
+.sidebar {
+    width: 250px;
+    background-color: #a18262; /* Tono café de la intranet */
+    color: #ffffff;
+    padding: 20px 0;
+    flex-shrink: 0;
+}
+
+.sidebar_header {
+    padding: 0 20px 25px 20px;
+    font-size: 20px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.sidebar_menu {
+    list-style: none;
+    padding: 15px 0;
+    margin: 0;
+}
+
+.sidebar_menu li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    color: #f5f0eb;
+    text-decoration: none;
+    font-size: 15px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.sidebar_menu li a:hover, 
+.sidebar_menu li a.active {
+    background-color: rgba(0, 0, 0, 0.12);
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   2. CONTENIDO PRINCIPAL Y TOPBAR
+   ========================================================================== */
+.main_content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    background: #ffffff;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e1e6eb;
+}
+
+.topbar_title {
+    font-size: 22px;
+    font-weight: bold;
+    color: #2d3748;
+}
+
+.user_profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user_info {
+    text-align: right;
+    font-size: 14px;
+}
+
+.user_role {
+    color: #b83280; /* Tono magenta/rosa de la captura */
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.btn_salir {
+    color: #e53e3e;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.content_body {
+    padding: 30px;
+}
+
+/* ==========================================================================
+   3. BARRA DE ACCIÓN (BOTÓN Y BUSCADOR)
+   ========================================================================== */
+.action_bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.btn_nuevo {
+    background-color: #695241; /* Botón café oscuro */
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+.btn_nuevo:hover {
+    background-color: #523f31;
+}
+
+.search_container {
+    position: relative;
+    width: 300px;
+}
+
+.search_input {
+    width: 100%;
+    padding: 10px 35px 10px 15px;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    outline: none;
+}
+
+.search_input:focus {
+    border-color: #a18262;
+}
+
+.search_icon {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    color: #a0aec0;
+}
+
+/* ==========================================================================
+   4. TARJETA Y TABLA DE DATOS
+   ========================================================================== */
+.table_card {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    border: 1px solid #e2e8f0;
+}
+
+.table_card h3 {
+    margin-top: 0;
+    color: #4a5568;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.gfa_table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+.gfa_table th {
+    background-color: #ebf8ff; /* Fondo azul claro de los encabezados */
+    color: #2b6cb0;
+    padding: 14px;
+    font-weight: bold;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.gfa_table td {
+    padding: 14px;
+    border-bottom: 1px solid #edf2f7;
+    color: #4a5568;
+    vertical-align: middle;
+}
+
+.dest_img {
+    width: 50px;
+    height: 35px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* Botones de acción dentro de la tabla */
+.btn_action_edit, 
+.btn_action_delete {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    display: block;
+    text-align: left;
+    font-size: 13px;
+}
+
+.btn_action_edit {
+    color: #3182ce;
+    margin-bottom: 5px;
+}
+
+.btn_action_edit:hover {
+    text-decoration: underline;
+}
+
+.btn_action_delete {
+    color: #e53e3e;
+}
+
+.btn_action_delete:hover {
+    text-decoration: underline;
+}

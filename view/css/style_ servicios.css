@@ -1,0 +1,294 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f1ea; /* Fondo beige suave institucional */
+    color: #333;
+    padding: 30px 20px;
+}
+
+.gfa_page_container {
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* ENCABEZADO */
+.gfa_header {
+    margin-bottom: 25px;
+    border-bottom: 2px solid #e0d8c8;
+    padding-bottom: 15px;
+}
+
+.gfa_brand_title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #4a3b32; /* Marrón GFA */
+}
+
+.gfa_brand_title i {
+    font-size: 28px;
+    color: #b38e5d; /* Dorado GFA */
+}
+
+.gfa_brand_title h1 {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.gfa_header p {
+    color: #666;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* GRID LAYOUT (2 COLUMNAS) */
+.gfa_layout_grid {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+/* TARJETAS */
+.gfa_card {
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(74, 59, 50, 0.08);
+    border: 1px solid #e6dfd3;
+    overflow: hidden;
+}
+
+.card_formulario {
+    flex: 1;
+    min-width: 340px;
+}
+
+.card_tabla {
+    flex: 2;
+}
+
+.card_title_bar {
+    background-color: #4a3b32; /* Marrón principal */
+    color: #ffffff;
+    padding: 15px 20px;
+}
+
+.card_title_bar h3 {
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.card_title_bar h3 i {
+    color: #b38e5d;
+}
+
+/* FORMULARIO */
+.gfa_form {
+    padding: 20px;
+}
+
+.gfa_input_group {
+    margin-bottom: 15px;
+}
+
+.gfa_row_inputs {
+    display: flex;
+    gap: 15px;
+}
+
+.gfa_row_inputs .gfa_input_group {
+    flex: 1;
+}
+
+.gfa_input_group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #4a3b32;
+    margin-bottom: 6px;
+}
+
+.gfa_input_group label i {
+    color: #b38e5d;
+    margin-right: 4px;
+}
+
+.gfa_input_group input, 
+.gfa_input_group textarea, 
+.gfa_input_group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #dcd3c5;
+    border-radius: 6px;
+    background-color: #faf8f5;
+    font-size: 14px;
+    color: #333;
+    outline: none;
+    transition: all 0.2s;
+}
+
+.gfa_input_group input:focus, 
+.gfa_input_group textarea:focus, 
+.gfa_input_group select:focus {
+    border-color: #b38e5d;
+    background-color: #ffffff;
+    box-shadow: 0 0 5px rgba(179, 142, 93, 0.3);
+}
+
+/* BOTONES */
+.gfa_btn_group {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn_gfa {
+    flex: 1;
+    padding: 11px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s;
+}
+
+.btn_primary {
+    background-color: #4a3b32;
+    color: #ffffff;
+}
+
+.btn_primary:hover {
+    background-color: #362a23;
+}
+
+.btn_secondary {
+    background-color: #e6dfd3;
+    color: #4a3b32;
+}
+
+.btn_secondary:hover {
+    background-color: #d8cebe;
+}
+
+/* TABLA GFA */
+.table_container {
+    padding: 15px;
+    overflow-x: auto;
+}
+
+.gfa_table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.gfa_table th {
+    background-color: #f7f5f0;
+    color: #4a3b32;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 12px;
+    text-align: left;
+    border-bottom: 2px solid #e0d8c8;
+}
+
+.gfa_table td {
+    padding: 12px;
+    font-size: 13px;
+    border-bottom: 1px solid #eee8dd;
+    color: #444;
+}
+
+/* ACCIONES DE TABLA */
+.btn_tbl_edit {
+    background: none;
+    border: 1px solid #b38e5d;
+    color: #b38e5d;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 12px;
+    margin-right: 5px;
+}
+
+.btn_tbl_edit:hover {
+    background: #b38e5d;
+    color: white;
+}
+
+.btn_tbl_delete {
+    background: none;
+    border: 1px solid #c53030;
+    color: #c53030;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.btn_tbl_delete:hover {
+    background: #c53030;
+    color: white;
+}
+
+/* RESPONSIVO */
+@media (max-width: 880px) {
+    .gfa_layout_grid {
+        flex-direction: column;
+    }
+    .card_formulario, .card_tabla {
+        width: 100%;
+    }
+}
+.modal_servicio {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.modal_content {
+    background: #fff;
+    width: min(560px, 100%);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.2);
+}
+
+.modal_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.modal_close {
+    border: none;
+    background: transparent;
+    font-size: 24px;
+    cursor: pointer;
+    color: #6b7280;
+}
+
+.modal_actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}

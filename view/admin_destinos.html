@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel TPS - Mantener Destinos</title>
+    <link rel="stylesheet" href="css/style_index.css">
+    <link rel="stylesheet" href="css/style_adde.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .modal_destino {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+        .modal_content {
+            background: #fff;
+            width: min(560px, 100%);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .modal_header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .modal_close {
+            border: none;
+            background: transparent;
+            font-size: 24px;
+            cursor: pointer;
+            color: #6b7280;
+        }
+        .form_group { margin-bottom: 12px; }
+        .form_group label { display: block; font-size: 13px; font-weight: bold; color: #4a5568; margin-bottom: 4px; }
+        .form_group input, .form_group textarea { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e0; border-radius: 5px; font-size: 14px; box-sizing: border-box; }
+        .modal_actions { display: flex; gap: 10px; margin-top: 15px; }
+        .btn_primary { background-color: #8c684d; color: white; border: none; padding: 10px 16px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .btn_secondary { background-color: #e2e8f0; color: #4a5568; border: none; padding: 10px 16px; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="admin_wrapper">
+        
+        <aside class="sidebar">
+            <div class="sidebar_header">
+                <i class="fas fa-shield-alt"></i> GFA Intranet
+            </div>
+            <ul class="sidebar_menu">
+                <li>
+                    <a href="admin_destinos.html" class="active">
+                        <i class="fas fa-map-marked-alt"></i> Mantener Destinos
+                    </a>
+                </li>
+                <li>
+                   <a href="admin_hoteles.html">
+                        <i class="fas fa-hotel"></i> Mantener Hoteles
+                   </a>
+                </li>
+                <li>
+                    <a href="admin_servicios.html">
+                        <i class="fas fa-concierge-bell"></i> Mantener Servicios
+                    </a>
+                </li>
+                <li>
+    <a href="admin_habitaciones.html">
+        <i class="fas fa-bed"></i> Mantener Habitaciones
+    </a>
+</li>
+                <li>
+                    <a href="admin_usuarios.html">
+                        <i class="fas fa-users-cog"></i> Control de Usuarios
+                    </a>
+                </li>
+
+                <li>
+                    <a href="admin_empleados.html">
+                        <i class="fas fa-user-tie"></i> Mantener Empleados
+                    </a>
+                </li>
+                <li>
+                    <a href="admin_auditoria.html">
+                        <i class="fas fa-clipboard-list"></i> Auditoría Interna
+                    </a>
+                </li>
+                <li><a href="consulta.html"><i class="fas fa-search"></i> Consulta</a></li>
+                <li><a href="reservas.html"><i class="fas fa-calendar-alt"></i> Transacción</a></li>
+            </ul>
+        </aside>
+
+        <main class="main_content">
+            
+            <header class="topbar">
+                <div class="topbar_title">Sistema de Gestión TPS - Intranet GFA</div>
+                <div class="user_profile">
+                    <div class="user_info">
+                        <strong>Operador_GFA</strong><br>
+                        <span class="user_role">Rol: Administrador</span>
+                    </div>
+                    <a href="empleados.html" class="btn_salir">
+                        <i class="fas fa-sign-out-alt"></i> Salir
+                    </a>
+                </div>
+            </header>
+
+            <div class="content_body">
+                
+                <div class="action_bar">
+                    <button class="btn_nuevo" onclick="controladorDestinos.abrirModalNuevo()">
+                        <i class="fas fa-plus-circle"></i> Nuevo Destino
+                    </button>
+                    <div class="search_container">
+                        <input type="text" id="buscador_destinos" onkeyup="controladorDestinos.filtrar()" class="search_input" placeholder="Buscar destino existente...">
+                        <i class="fas fa-search search_icon"></i>
+                    </div>
+                </div>
+
+                <div class="table_card">
+                    <h3>Registros de Destinos en Servidor</h3>
+                    
+                    <div style="overflow-x: auto;">
+                        <table class="gfa_table">
+                            <thead>
+                                <tr>
+                                    <th>ID Destino</th>
+                                    <th>Imagen</th>
+                                    <th>Nombre</th>
+                                    <th>Ubicación</th>
+                                    <th>Atractivos Principales</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla_destinos_body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+<div id="modal_destino" class="modal_destino">
+
+    <div class="modal_content">
+
+        <div class="modal_header">
+
+            <h3 id="modal_titulo">Nuevo Destino</h3>
+
+            <button
+                type="button"
+                class="modal_close"
+                onclick="controladorDestinos.cerrarModal()">
+
+                &times;
+
+            </button>
+
+        </div>
+
+        <form id="form_destino">
+
+            <input type="hidden" id="dest_id">
+
+            <div class="form_group">
+
+                <label for="dest_nombre">Nombre del destino</label>
+
+                <input
+                    type="text"
+                    id="dest_nombre"
+                    placeholder="Ej. Cancún"
+                    required>
+
+            </div>
+
+            <div class="form_group">
+
+                <label for="dest_ubicacion">Ubicación</label>
+
+                <input
+                    type="text"
+                    id="dest_ubicacion"
+                    placeholder="Ej. Quintana Roo, México"
+                    required>
+
+            </div>
+
+            <div class="form_group">
+
+                <label for="dest_atractivos">Atractivos</label>
+
+                <textarea
+                    id="dest_atractivos"
+                    rows="3"
+                    placeholder="Describe los atractivos principales"
+                    required></textarea>
+
+            </div>
+
+            <div class="form_group">
+
+                <label for="dest_imagen">Ruta de imagen</label>
+
+                <input
+                    type="text"
+                    id="dest_imagen"
+                    placeholder="img/cancun.jpg">
+
+            </div>
+
+            <div class="modal_actions">
+
+                <button
+                    type="submit"
+                    class="btn_primary">
+
+                    Guardar
+
+                </button>
+
+                <button
+                    type="button"
+                    class="btn_secondary"
+                    onclick="controladorDestinos.cerrarModal()">
+
+                    Cancelar
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+    <script src="../model/DestinoModel.js"></script>
+    <script src="../controller/DestinosController.js"></script>
+    <script src="js/admin_guard.js"></script>
+</body>
+</html>
